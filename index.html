@@ -2,6 +2,192 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>김시연 | Portfolio</title>
+  <meta name="description" content="이화여자대학교 통계학과 석사과정 김시연의 데이터 분석 포트폴리오">
+  <style>
+    :root {
+      --ink: #1c2430; --muted: #5b6676; --line: #e3e7ed;
+      --bg: #fafbfc; --card: #fff; --accent: #0f6e5c; --accent-soft: #e6f2ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; word-break: keep-all;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    main { max-width: 960px; margin: 0 auto; padding: 0 24px 64px; }
+    section { padding-top: 56px; }
+    h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+
+    .hero { padding-top: 72px; }
+    .hero h1 { font-size: 38px; line-height: 1.25; margin: 0 0 8px; }
+    .hero .role { font-size: 18px; color: var(--muted); margin: 0 0 24px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block; padding: 7px 15px; border-radius: 8px; font-size: 15px;
+      border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn:hover { text-decoration: none; border-color: var(--accent); }
+
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 24px; display: flex; flex-direction: column;
+    }
+    .card.featured { grid-column: 1 / -1; border: 2px solid var(--accent); }
+    .card .meta { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+    .card h3 { font-size: 20px; line-height: 1.4; margin: 0 0 8px; }
+    .card .q { margin: 0 0 12px; }
+    .card ul { margin: 0 0 14px; padding-left: 18px; }
+    .card li { margin-bottom: 3px; }
+    .key {
+      background: var(--accent-soft); color: var(--accent); border-radius: 8px;
+      padding: 8px 12px; font-size: 15px; margin: 0 0 14px;
+    }
+    .key strong { font-size: 17px; }
+    .card img { width: 100%; border: 1px solid var(--line); border-radius: 8px; display: block; margin: 0 0 14px; }
+    .featured .body { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: start; }
+    .role-line { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+    .tag { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: #f0f2f5; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+
+    .box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+    .box h3 { margin: 0 0 8px; font-size: 16px; }
+    .box ul { margin: 0; padding-left: 18px; }
+    .sub { color: var(--muted); font-size: 14px; }
+
+    footer { text-align: center; color: var(--muted); font-size: 14px; padding: 32px 0; border-top: 1px solid var(--line); margin-top: 56px; }
+
+    @media (max-width: 720px) {
+      .hero h1 { font-size: 30px; }
+      .grid, .featured .body { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <section class="hero">
+    <h1>김시연 · Siyeon Kim</h1>
+    <p class="role">M.S. student in Statistics @ Ewha Womans University</p>
+    <div class="links">
+      <a class="btn primary" href="#projects">Projects</a>
+      <a class="btn" href="https://github.com/siyeonkim12">GitHub</a>
+      <a class="btn" href="mailto:siyeonkim112@ewha.ac.kr">siyeonkim112@ewha.ac.kr</a>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+
+      <!-- 제주공항 -->
+      <article class="card featured">
+        <p class="meta">대학원 데이터마이닝 · 2026-1 · 2인 팀</p>
+        <h3>공공데이터로 제주공항 여객기 결항 예측</h3>
+        <div class="body">
+          <div>
+            <p class="q">공항 기상예보(TAF)와 항공사·기종 정보만으로 항공편의 출발 / 지연 / 취소를 미리 예측할 수 있을까?</p>
+            <ul>
+              <li>2021–2025 제주 출발 국내선 약 40만 편, 취소 0.9%의 극단적 불균형 데이터</li>
+              <li>운항 이력 + TAF 예보 + 직접 크롤링한 기종·좌석수 결합, 정보 누수 없는 예보 매칭</li>
+              <li>8개 모델 비교 → threshold 최적화, 튜닝, 변수 제거 + SMOTE</li>
+              <li>출발 18–24시간 전 예보로도 성능 유지</li>
+            </ul>
+            <p class="key">취소 F1 <strong>0.36 → 0.65</strong> · AUC 0.94</p>
+            <p class="role-line">본인: 데이터 수집·전처리, EDA, 모델링 / 팀원: TAF 파싱, 활주로 파생변수</p>
+          </div>
+          <img src="https://raw.githubusercontent.com/siyeonkim12/jejuairport/main/results/figures/eda/04_gust.png" alt="돌풍 세기별 항공편 운항 상태 비율">
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">Selenium</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">SMOTE</span></div>
+        <div class="actions">
+          <a class="btn" href="https://github.com/siyeonkim12/jejuairport">코드 · 상세 보기 →</a>
+        </div>
+      </article>
+
+      <!-- 기업 부도 -->
+      <article class="card">
+        <p class="meta">이론통계학2 · 2025-2 · 5인 팀</p>
+        <h3>기업 부도 위험 예측 시스템</h3>
+        <p class="q">42개 재무지표와 업종·규모 정보로 기업의 부도 위험을 예측</p>
+        <ul>
+          <li>통계 모형(GLM, GAM, Cox)과 ML 모형(LDA, KNN, SVM, RF, XGBoost) 비교</li>
+          <li>10분위 실제 부도율과 Lift chart로 모형 평가</li>
+          <li>8개 모델 예측을 모아 안정 / 주의 / 고위험으로 판정하는 Shiny 대시보드 배포</li>
+        </ul>
+        <img src="https://raw.githubusercontent.com/siyeonkim12/bankruptcy-risk-shiny/main/docs/app-live.jpg" alt="기업 부도 위험 예측 Shiny 앱">
+        <div class="tags"><span class="tag">R</span><span class="tag">Shiny</span><span class="tag">tidymodels</span><span class="tag">Cox PH</span></div>
+        <div class="actions">
+          <a class="btn primary" href="https://siyeonkim.shinyapps.io/bankruptcy-risk/">앱 실행</a>
+          <a class="btn" href="https://github.com/siyeonkim12/bankruptcy-risk-shiny">코드 · 상세 보기 →</a>
+        </div>
+      </article>
+
+      <!-- 생명보험 해지 -->
+      <article class="card">
+        <p class="meta">이론통계학2 · 2025-2 · 5인 팀</p>
+        <h3>생명보험 계약 해지 예측</h3>
+        <p class="q">계약 5,000건으로 해지 여부와 해지 시점을 예측</p>
+        <ul>
+          <li>남은 납입기간, 총 납입보험료 등 파생변수 생성</li>
+          <li>해지 확률은 GLM·GAM, 해지 시점은 Cox 비례위험모형</li>
+          <li>7개 모델의 해지 확률을 비교하는 Shiny 앱 배포</li>
+        </ul>
+        <img src="https://raw.githubusercontent.com/siyeonkim12/Insurance-Cancellation/main/images/app.jpg" alt="생명보험 해지 예측 Shiny 앱">
+        <div class="tags"><span class="tag">R</span><span class="tag">Shiny</span><span class="tag">GLM / GAM</span><span class="tag">Cox PH</span></div>
+        <div class="actions">
+          <a class="btn primary" href="https://siyeonkim.shinyapps.io/insurance-cancellation/">앱 실행</a>
+          <a class="btn" href="https://github.com/siyeonkim12/Insurance-Cancellation">코드 · 상세 보기 →</a>
+        </div>
+      </article>
+
+      <!-- 자동차보험 -->
+      <article class="card">
+        <p class="meta">이론통계학2 · 2025-2 · 5인 팀</p>
+        <h3>자동차 보험료 산정과 보험료 계산기</h3>
+        <p class="q">주행거리·지역·무사고 등급·차종별로 차등화된 보험료 산출</p>
+        <ul>
+          <li>사고 빈도는 Poisson GLM, 사고 심도는 Gamma GLM으로 모형화</li>
+          <li>빈도 × 심도로 순보험료 산출, 그룹별 손해율 계산</li>
+          <li>조건별 예상 보험료를 보여 주는 Shiny 계산기 배포</li>
+        </ul>
+        <img src="https://raw.githubusercontent.com/siyeonkim12/carinsurance/main/images/app.jpg" alt="자동차 보험료 계산 Shiny 앱">
+        <div class="tags"><span class="tag">R</span><span class="tag">Shiny</span><span class="tag">GLM</span></div>
+        <div class="actions">
+          <a class="btn primary" href="https://siyeonkim.shinyapps.io/carinsurance/">앱 실행</a>
+          <a class="btn" href="https://github.com/siyeonkim12/carinsurance">코드 · 상세 보기 →</a>
+        </div>
+      </article>
+
+      <!-- Skills -->
+      <div class="box">
+        <h3>Skills &amp; Certificates</h3>
+        <ul>
+          <li>R · Python · SQL · LLM API</li>
+          <li>ADP(필기) · 빅데이터분석기사 · ADsP · SQLD</li>
+        </ul>
+        <h3 style="margin-top:16px">Education</h3>
+        <ul>
+          <li>이화여대 대학원 통계학과 석사과정 <span class="sub">2025.09 – 2027.08 (예정)</span></li>
+          <li>이화여대 과학교육과 (지구과학교육전공) 학사 <span class="sub">2019.03 – 2025.08</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+<footer>© 2026 Siyeon Kim · <a href="mailto:siyeonkim112@ewha.ac.kr">siyeonkim112@ewha.ac.kr</a></footer>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
   <title>introduce myself</title>
   <style>
     body {
